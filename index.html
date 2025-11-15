@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AL-AMEER EYEWEAR</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 50px 20px 20px 20px;
+  min-height: 100vh;
+  overflow-y: auto;
+  background: #0a0a0a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+  perspective: 1200px;
+  transition: transform 0.1s ease;
+}
+
+.watermark-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.watermark-layer img {
+  position: absolute;
+  width: 40px;
+  opacity: 0.06;
+  filter: blur(0.5px);
+  animation: waveMotion linear infinite;
+}
+
+@keyframes waveMotion {
+  0% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+  25% { transform: translateY(-20px) translateX(10px) rotate(-5deg); }
+  50% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+  75% { transform: translateY(20px) translateX(-10px) rotate(5deg); }
+  100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+}
+
+img#logo {
+  width: 260px;
+  margin-bottom: 60px;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  margin-bottom: 40px;
+  font-size: 34px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #ffd700;
+  text-shadow: 0 0 5px rgba(255,215,0,0.2);
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+h1 span.subtitle {
+  display: block;
+  margin-top: 15px;
+  font-size: 28px;
+  color: #ffd700;
+  font-weight: bold;
+  letter-spacing: 1px;
+  direction: rtl;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  margin-bottom: 50px;
+  position: relative;
+  z-index: 2;
+  width: 300px;
+}
+
+.links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  padding: 16px;
+  border-radius: 14px;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,215,0,0.3);
+  box-shadow: 0 0 12px rgba(255,215,0,0.3);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.links a:hover {
+  transform: translateY(-6px) scale(1.06);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.65);
+}
+
+.facebook { background: #1877f2; }
+.telegram { background: #0088cc; }
+.whatsapp { background: #25d366; }
+
+footer {
+  font-size: 12px;
+  color: #aaa;
+  text-align: center;
+  line-height: 1.8;
+  position: relative;
+  z-index: 2;
+}
+
+footer a {
+  color: #aaa;
+  text-decoration: none;
+}
+
+@media (max-width: 480px) {
+  img#logo { width: 200px; margin-bottom: 50px; }
+  h1 { font-size: 28px; margin-bottom: 30px; }
+  h1 span.subtitle { font-size: 22px; margin-top: 10px; }
+  .links { width: 90%; gap: 25px; margin-bottom: 40px; }
+}
+</style>
+</head>
+<body>
+
+<div class="watermark-layer" id="watermarkLayer"></div>
+
+<img id="logo" src="alameer_logo.png" alt="AL-AMEER Logo">
+
+<h1>
+    AL-AMEER EYEWEAR STORE
+    <span class="subtitle">متجر الأمير للنظارات</span>
+</h1>
+
+<div class="links">
+  <a class="facebook" href="https://www.facebook.com/share/1BWmYs35Qz/" target="_blank">Facebook</a>
+  <a class="whatsapp" href="https://wa.me/201006126550" target="_blank">WhatsApp Group</a>
+  <a class="telegram" href="https://t.me/Alamir_Sourial" target="_blank">Telegram</a>
+</div>
+
+<footer>
+  KKK - Kyrillos George<br>
+  <a href="https://wa.me/201006126550" target="_blank">01006126550</a><br>
+  <a href="https://github.com/kyrillos-gg" target="_blank">GitHub: kyrillos-gg</a>
+</footer>
+
+<script>
+const watermarkLayer = document.getElementById('watermarkLayer');
+const numWatermarks = 30;
+
+for(let i=0;i<numWatermarks;i++){
+  const wm = document.createElement('img');
+  wm.src = 'alameer_logo.png';
+  const size = Math.random()*40 + 30;
+  wm.style.width = size+'px';
+  wm.style.left = (i%5)*18 + 'vw';
+  wm.style.top = Math.floor(i/5)*18 + 'vh';
+  wm.style.opacity = 0.06 + Math.random()*0.03;
+  wm.style.animationDuration = (8 + i*0.2) + 's';
+  wm.style.animationDelay = (i*0.1) + 's';
+  watermarkLayer.appendChild(wm);
+}
+
+// تأثير 3D على الماوس
+document.addEventListener("mousemove", (e)=>{
+  const moveX = (e.clientX/window.innerWidth - 0.5)*25;
+  const moveY = (e.clientY/window.innerHeight - 0.5)*-25;
+  document.body.style.transform = `rotateX(${moveY}deg) rotateY(${moveX}deg)`;
+});
+</script>
+
+</body>
+</html>
